@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Códigos - Cobra</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    background:linear-gradient(135deg,#001f3f,#0074D9,#00BFFF);
+}
+
+/* Fondo animado */
+.bubbles{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.bubbles span{
+    position:absolute;
+    bottom:-100px;
+    width:30px;
+    height:30px;
+    background:rgba(255,255,255,0.2);
+    border-radius:50%;
+    animation:animate 15s linear infinite;
+}
+
+.bubbles span:nth-child(1){left:10%;animation-duration:10s;}
+.bubbles span:nth-child(2){left:20%;animation-duration:14s;}
+.bubbles span:nth-child(3){left:35%;animation-duration:12s;}
+.bubbles span:nth-child(4){left:50%;animation-duration:18s;}
+.bubbles span:nth-child(5){left:70%;animation-duration:11s;}
+.bubbles span:nth-child(6){left:85%;animation-duration:16s;}
+
+@keyframes animate{
+    0%{
+        transform:translateY(0) scale(0);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-1000px) scale(1);
+        opacity:0;
+    }
+}
+
+.container{
+    position:relative;
+    z-index:1;
+    width:350px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    color:white;
+    margin-bottom:20px;
+    font-size:28px;
+    text-shadow:0 0 10px #00BFFF;
+}
+
+#codigo{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+    font-size:20px;
+    color:#00BFFF;
+    margin-bottom:20px;
+    background:white;
+    font-weight:bold;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#00BFFF;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin:5px;
+    transition:0.3s;
+    box-shadow:0 0 10px #00BFFF;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#0099cc;
+    box-shadow:0 0 20px #00BFFF;
+}
+
+footer{
+    margin-top:15px;
+    color:white;
+    font-size:13px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bubbles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="container">
+    <h1>🐍 Generador Cobra</h1>
+
+    <input type="text" id="codigo" readonly placeholder="Genera un código">
+
+    <br>
+
+    <button onclick="generarCodigo()">Generar</button>
+    <button onclick="copiarCodigo()">Copiar</button>
+
+    <footer>
+        Cobra Mods © 2026
+    </footer>
+</div>
+
+<script>
+function generarCodigo(){
+    let caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let codigo = "";
+
+    for(let i = 0; i < 12; i++){
+        codigo += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+    }
+
+    document.getElementById("codigo").value = codigo;
+}
+
+function copiarCodigo(){
+    let codigo = document.getElementById("codigo");
+
+    codigo.select();
+    document.execCommand("copy");
+
+    alert("Código copiado: " + codigo.value);
+}
+</script>
+
+</body>
+</html>
